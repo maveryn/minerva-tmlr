@@ -67,4 +67,18 @@ and local changes.
 
 </details>
 
+## Citation
+
+If you use Minerva in your research, please cite the paper.
+
+```bibtex
+@article{alam2026minerva,
+  title = {Minerva: Reinforcement Learning with Verifiable Rewards for Cyber Threat Intelligence LLMs},
+  author = {Alam, Md Tanvirul and Piplai, Aritran and Cardei, Ionut and Rastogi, Nidhi and Worth, Jr., Peter J},
+  journal = {Transactions on Machine Learning Research},
+  year = {2026},
+  url = {https://openreview.net/forum?id=w1IMu9exKC}
+}
+```
+
 [Download BibTeX](CITATION.bib) · [Read the paper](https://openreview.net/forum?id=w1IMu9exKC)
