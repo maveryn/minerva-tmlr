@@ -69,7 +69,7 @@ and local changes.
 
 ## Citation
 
-If you use Minerva in your research, please cite the paper.
+If you use Minerva in your research, please cite the [paper](https://openreview.net/forum?id=w1IMu9exKC).
 
 ```bibtex
 @article{alam2026minerva,
@@ -80,5 +80,3 @@ If you use Minerva in your research, please cite the paper.
   url = {https://openreview.net/forum?id=w1IMu9exKC}
 }
 ```
-
-[Read the paper](https://openreview.net/forum?id=w1IMu9exKC)
