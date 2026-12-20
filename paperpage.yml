@@ -20,7 +20,7 @@ links:
 hero:
   figure: assets/figures/minerva-overview.svg
   alt: Public security knowledge becomes 16 verifier-checkable CTI tasks. MinervaRL combines GRPO with verified, filtered teacher traces for hard prompts, then learns from those traces on the original prompts.
-  caption: Public security knowledge. Checkable answers. A stronger learning signal.
+  caption: MinervaRL adds verified teacher traces when no sampled answer passes the task verifier.
 highlights:
   items:
     - {value: '16', label: verifier-checkable training tasks}
@@ -31,14 +31,14 @@ story:
   max_items: 5
   sections:
     - title: Minerva-CTI Dataset
-      heading: Security knowledge with checkable answers.
+      heading: How are training answers verified?
       kind: dataset
       id: dataset
       eyebrow: '01 / Minerva-CTI'
       evidence: text
       body: Minerva-CTI turns public standards, knowledge bases, and detection resources into 16 training tasks. Each example pairs an analyst-style prompt with a canonical target and a task-specific verifier. The split contains 32,000 training and 1,200 validation instances.
     - title: Methodology
-      heading: When rewards are sparse, learn from verified traces.
+      heading: Learning from verified teacher traces
       kind: method
       id: method
       eyebrow: '02 / MinervaRL'
@@ -54,15 +54,15 @@ story:
       layout: stacked
       body: Across 12 CTI benchmarks and four open-weight backbones, MinervaRL improves the mean score by 15.8 percentage points over the corresponding base models and by 4.3 points over GRPO. It has the highest average within each backbone group in the reported comparisons.
     - title: Training Dynamics and Additional Evaluations
-      heading: Fewer stalled prompts. Earlier validation progress.
+      heading: How does MinervaRL affect training?
       kind: dynamics
       id: dynamics
       eyebrow: '04 / Training dynamics'
       figures: [assets/figures/reward-sparsity.png, assets/figures/validation-progress.png]
       layout: stacked
-      body: The training curves connect the method to its motivation. MinervaRL reduces the fraction of prompts whose sampled rollout group earns no verifier reward and reaches the best GRPO validation accuracy earlier in training.
+      body: MinervaRL reduces the fraction of prompts whose sampled rollout group earns no verifier reward and reaches the best GRPO validation accuracy earlier in training.
     - title: Limitations and Future Work
-      heading: A useful step, with clear limits.
+      heading: What do the results establish?
       kind: scope
       id: scope
       eyebrow: '05 / Scope & limitations'

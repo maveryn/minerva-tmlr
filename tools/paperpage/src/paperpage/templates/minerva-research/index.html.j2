@@ -25,14 +25,14 @@
   <header class="site-nav">
     <div class="nav-inner">
       <a class="wordmark" href="#top" aria-label="Minerva, back to top"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V3l9 10 9-10v18M3 3l9 18L21 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Minerva<span class="nav-venue">TMLR ’26</span></a>
-      <nav aria-label="Page sections"><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Cite</a><a class="nav-code" href="{{ page.links.code }}">Code <span aria-hidden="true">↗</span></a></nav>
+      <nav aria-label="Page sections"><a class="nav-data" href="#dataset">Dataset</a><a href="#method">Method</a><a href="#results">Results</a><a href="#dynamics" class="nav-training">Training</a><a href="#citation">Cite</a><a class="nav-code" href="{{ page.links.code }}">Code <span aria-hidden="true">↗</span></a></nav>
     </div>
   </header>
   <main id="main">
     <section class="hero" id="top" aria-labelledby="paper-title">
       <div class="container">
         <p class="venue"><span class="status-dot" aria-hidden="true"></span>{{ page.site.venue_line }}</p>
-        <h1 id="paper-title"><span class="title-name">Minerva:</span> Reinforcement Learning with Verifiable Rewards<br class="desktop-break"> for Cyber Threat Intelligence LLMs</h1>
+        <h1 id="paper-title"><span class="title-name">Minerva</span> Reinforcement Learning with Verifiable Rewards for Cyber Threat Intelligence LLMs</h1>
         <div class="authors">
           {% for author in manifest.author_entries %}<span class="author">{{ author.name }}<sup>{{ author.affiliation_indices|join(',') }}</sup></span>{% endfor %}
         </div>
@@ -42,6 +42,7 @@
         <div class="hero-links">
           {% for item in page.site.cta_links %}<a class="button {% if loop.first %}button-primary{% endif %}" href="{{ asset_urls.get(page.links[item.key], page.links[item.key]) }}">{% if loop.first %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5V2zm7 0v5h4M8 11h5M8 14h5"/></svg>{% endif %}{{ item.label }}<span aria-hidden="true">↗</span></a>{% endfor %}
         </div>
+        <p class="research-question">Can verifiable rewards improve how language models reason about cyber threat intelligence?</p>
         <figure class="hero-figure">
           <a href="{{ hero_asset }}" class="image-link" aria-label="Open the Minerva overview illustration at full size"><img src="{{ asset_urls.get(hero_asset, hero_asset) }}" width="1200" height="510" alt="{{ page.hero.alt }}" fetchpriority="high"></a>
           <figcaption><span>{{ page.hero.caption }}</span><a href="{{ hero_asset }}">Open overview <span aria-hidden="true">↗</span></a></figcaption>
@@ -50,8 +51,8 @@
     </section>
 
     <section class="intro container" aria-labelledby="idea-title">
-      <div class="intro-label"><p class="eyebrow">The idea</p><h2 id="idea-title">Better answers start<br>with better feedback.</h2></div>
-      <div class="intro-copy"><p>CTI analysts turn messy security information into structured outputs: weakness identifiers, attack techniques, severity vectors, and more. These outputs can often be checked against public standards, making CTI a natural setting for <strong>reinforcement learning with verifiable rewards</strong>.</p><p>Minerva pairs a curated training suite with <strong>MinervaRL</strong>, a method that supplements GRPO with verified teacher traces when a model struggles to produce a fully correct answer.</p><details class="abstract"><summary>Read the full abstract <span aria-hidden="true">+</span></summary><p>{{ manifest.abstract }}</p></details></div>
+      <div class="intro-label"><p class="eyebrow">Motivation</p><h2 id="idea-title">What if every sampled answer is wrong?</h2></div>
+      <div class="intro-copy"><p>Many cyber threat intelligence tasks have answers that can be checked against a reference, such as a weakness identifier or a severity vector. When every sampled answer receives the same reward, GRPO has no preference signal within that group.</p><p><strong>MinervaRL</strong> augments GRPO with verified teacher traces for prompts where no sampled answer is fully correct. We evaluate the method on 12 benchmarks across four model backbones.</p><details class="abstract"><summary>Read the full abstract <span aria-hidden="true">+</span></summary><p>{{ manifest.abstract }}</p></details></div>
     </section>
     <div class="container">
       <dl class="highlights">{% for item in page.highlights['items'] %}<div><dt>{{ item.label }}</dt><dd>{{ item.value }}{% if item.value.startswith('+') %}<span>pp</span>{% endif %}</dd></div>{% endfor %}</dl>
@@ -83,11 +84,30 @@
         <details class="figure-details"><summary>Explore the full method diagram from the paper <span aria-hidden="true">+</span></summary><figure><a href="{{ block.asset_images[0] }}"><img src="{{ asset_urls.get(block.asset_images[0], block.asset_images[0]) }}" alt="The standard GRPO update and the auxiliary ACR generation, filtering, buffer, and periodic distillation paths." loading="lazy" width="900" height="650"></a><figcaption>Solid arrows show synchronous training; dashed arrows show periodic distillation. Click the figure to enlarge.</figcaption></figure></details>
 
         {% elif section.kind == 'results' %}
-        <figure class="results-figure"><a href="{{ block.asset_images[0] }}" class="image-link" aria-label="Open the benchmark comparison chart"><img src="{{ asset_urls.get(block.asset_images[0], block.asset_images[0]) }}" alt="Llama-3.1-8B: Base 48.6, GRPO 56.0, MinervaRL 60.2. Llama-3.2-3B: 33.1, 42.1, 48.3. Qwen3-8B: 37.6, 47.0, 53.4. Qwen3-4B: 27.6, 47.6, 48.0." loading="lazy" width="1120" height="570"></a></figure>
+        <fieldset class="result-views">
+          <legend>Comparison across 12 benchmarks</legend>
+          <input type="radio" name="view" id="absolute" checked>
+          <label for="absolute">Mean score</label>
+          <input type="radio" name="view" id="gains">
+          <label for="gains">Gain over GRPO</label>
+          <figure class="results-figure"><a href="{{ block.asset_images[0] }}" class="image-link" aria-label="Open the benchmark comparison chart"><img src="{{ asset_urls.get(block.asset_images[0], block.asset_images[0]) }}" alt="Llama-3.1-8B: Base 48.6, GRPO 56.0, MinervaRL 60.2. Llama-3.2-3B: 33.1, 42.1, 48.3. Qwen3-8B: 37.6, 47.0, 53.4. Qwen3-4B: 27.6, 47.6, 48.0." loading="lazy" width="1120" height="570"></a></figure>
+          <figure class="gain-chart">
+            <figcaption>MinervaRL gain over GRPO <span>Percentage points · 12-task macro average</span></figcaption>
+            {% for row in page.results.summary_rows %}
+              {% set gain = row.scores[page.results.methods.index('MinervaRL')] - row.scores[page.results.methods.index('GRPO')] %}
+              <div class="gain-row">
+                <span>{{ row.backbone }}</span>
+                <meter min="0" max="7" value="{{ '%.1f'|format(gain) }}" aria-label="{{ row.backbone }} gain in percentage points"></meter>
+                <strong>{{ '%+.1f'|format(gain) }}</strong>
+              </div>
+            {% endfor %}
+            <p>Gains range from 0.4 points on Qwen3-4B to 6.4 points on Qwen3-8B. The table below shows the underlying scores.</p>
+          </figure>
+        </fieldset>
         <div class="table-wrap" role="region" aria-label="Average benchmark scores, scroll horizontally on small screens" tabindex="0"><table class="summary-table"><caption>All controlled baselines · 12-task macro average</caption><thead><tr><th scope="col">Backbone</th>{% for method in page.results.methods %}<th scope="col" {% if method == 'MinervaRL' %}class="best-column"{% endif %}>{{ method }}</th>{% endfor %}</tr></thead><tbody>{% for row in page.results.summary_rows %}<tr><th scope="row">{{ row.backbone }}</th>{% for value in row.scores %}<td {% if loop.last %}class="best-column"{% endif %}>{% if loop.last %}<strong>{{ '%.1f'|format(value) }}</strong>{% else %}{{ '%.1f'|format(value) }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
         <p class="source-line">Paper Table 1. Scores are percentages; the macro average combines the 12 task metrics. Llama backbones start from Instruct checkpoints; Qwen3 backbones start from Base checkpoints. STaR, DART, and LUFFY are the CTI adaptations used in the paper.</p>
         <details class="full-results"><summary>View scores for all 12 benchmarks <span aria-hidden="true">+</span></summary><div class="table-wrap" role="region" aria-label="Per-task scores, scroll horizontally" tabindex="0"><table><caption>Full scores for the six controlled variants of each backbone</caption><thead><tr><th scope="col">Backbone / method</th>{% for task in page.results.tasks %}<th scope="col">{{ task }}</th>{% endfor %}<th scope="col">Avg.</th></tr></thead><tbody>{% for row in page.results.rows %}<tr {% if row.method == 'MinervaRL' %}class="minerva-row"{% endif %}><th scope="row">{{ row.backbone }} / {{ row.method }}</th>{% for task in page.results.tasks %}<td>{{ '%.1f'|format(row.scores[task]) }}</td>{% endfor %}<td>{{ '%.1f'|format(row.average) }}</td></tr>{% endfor %}</tbody></table></div><p class="source-line">The paper additionally reports Llama-Primus-Merged and Foundation-Sec-8B-Instruct as external security-SFT references. Consult Table 1 for those two rows.</p><a class="text-link" href="assets/data/results.json" download>Download the reported data (JSON) ↓</a></details>
-        <div class="uncertainty"><div><p class="eyebrow">Beyond the average</p><h3>34 of 48 point comparisons<br>favor MinervaRL over GRPO.</h3><p>Task-level gains vary. Qwen3-4B has the smallest mean gain, and some tasks regress. Paired 95% bootstrap intervals give a more careful view:</p></div><div class="ci-chart"><div class="ci-bar" role="img" aria-label="28 of 48 comparisons have a positive interval, 13 overlap zero, and 7 have a negative interval"><span class="ci-positive" style="flex:28">28</span><span class="ci-overlap" style="flex:13">13</span><span class="ci-negative" style="flex:7">7</span></div><div class="ci-legend"><span><i class="ci-positive"></i>Above zero</span><span><i class="ci-overlap"></i>Overlaps zero</span><span><i class="ci-negative"></i>Below zero</span></div><p class="source-line">Intervals reflect variation over evaluation examples for fixed checkpoints, rather than variation across training seeds.</p></div></div>
+        <div class="uncertainty"><div><p class="eyebrow">Beyond the average</p><h3>34 of 48 point comparisons<br>favor MinervaRL over GRPO.</h3><p>Task-level gains vary. Qwen3-4B has the smallest mean gain, and some tasks regress. Of the 48 paired 95% bootstrap intervals, 28 lie entirely above zero.</p></div><div class="ci-chart"><div class="ci-bar" role="img" aria-label="28 of 48 comparisons have a positive interval, 13 overlap zero, and 7 have a negative interval"><span class="ci-positive" style="flex:28">28</span><span class="ci-overlap" style="flex:13">13</span><span class="ci-negative" style="flex:7">7</span></div><div class="ci-legend"><span><i class="ci-positive"></i>Above zero</span><span><i class="ci-overlap"></i>Overlaps zero</span><span><i class="ci-negative"></i>Below zero</span></div><p class="source-line">Intervals reflect variation across evaluation examples for fixed checkpoints. Training seed variability was not measured.</p></div></div>
 
         {% elif section.kind == 'dynamics' %}
         <div class="plot-stack">
