@@ -81,4 +81,4 @@ If you use Minerva in your research, please cite the paper.
 }
 ```
 
-[Download BibTeX](CITATION.bib) · [Read the paper](https://openreview.net/forum?id=w1IMu9exKC)
+[Read the paper](https://openreview.net/forum?id=w1IMu9exKC)
